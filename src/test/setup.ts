@@ -1,4 +1,4 @@
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 
 // Node 26+ native localStorage warning/undefined workaround in jsdom
 const store = new Map<string, string>();
