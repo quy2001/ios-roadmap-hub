@@ -52,15 +52,15 @@ type DetailTab = 'all' | 'core' | 'examples' | 'pitfalls' | 'practice' | 'source
 const LEVEL_BADGE: Record<RoadmapTopic['level'], { label: string; className: string }> = {
   beginner: {
     label: 'Nền tảng',
-    className: 'bg-emerald-500/15 text-emerald-500 border-emerald-500/30',
+    className: 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
   },
   intermediate: {
     label: 'Trung cấp',
-    className: 'bg-sky-500/15 text-sky-400 border-sky-500/30',
+    className: 'bg-[#F05138]/12 text-[#F05138] dark:text-[#FF694F] border-[#F05138]/30',
   },
   advanced: {
     label: 'Nâng cao',
-    className: 'bg-purple-500/15 text-purple-400 border-purple-500/30',
+    className: 'bg-purple-500/12 text-purple-600 dark:text-purple-400 border-purple-500/30',
   },
 };
 
@@ -101,13 +101,13 @@ export function TopicDetailView({
         <button
           type="button"
           onClick={onBackToMap}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-sky-500 dark:hover:text-sky-400 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6e6e73] dark:text-[#a1a1a6] hover:text-[#F05138] dark:hover:text-[#FF694F] transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           Quay lại sơ đồ Roadmap
         </button>
 
-        <div className="inline-flex items-center gap-1.5 rounded-xl p-1 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <div className="inline-flex items-center gap-1.5 rounded-xl p-1 bg-white dark:bg-[#1d1d1f] border border-[#e5e5ea] dark:border-[#2c2c30]">
           {(
             [
               { id: 'not_started', label: 'Chưa học', Icon: Circle },
@@ -126,9 +126,9 @@ export function TopicDetailView({
                     ? id === 'completed'
                       ? 'bg-emerald-500 text-white'
                       : id === 'in_progress'
-                        ? 'bg-sky-500 text-white'
-                        : 'bg-slate-700 text-white'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                        ? 'bg-[#F05138] text-white'
+                        : 'bg-[#3a3a3c] text-white'
+                    : 'text-[#6e6e73] dark:text-[#a1a1a6] hover:text-[#1d1d1f] dark:hover:text-white'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -140,41 +140,41 @@ export function TopicDetailView({
       </div>
 
       {/* Hero Header */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6 space-y-4">
+      <div className="rounded-2xl border border-[#e5e5ea] dark:border-[#2c2c30] bg-white dark:bg-[#1d1d1f] p-6 space-y-4">
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="font-semibold text-sky-500 bg-sky-500/10 px-2.5 py-1 rounded-full">
+          <span className="font-semibold text-[#F05138] dark:text-[#FF694F] bg-[#F05138]/10 px-2.5 py-1 rounded-full border border-[#F05138]/20">
             Giai đoạn {phase.order}: {phase.title}
           </span>
           <span className={`px-2.5 py-1 rounded-full border font-medium ${levelBadge.className}`}>
             {levelBadge.label}
           </span>
-          <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400 px-2 py-1">
+          <span className="inline-flex items-center gap-1 text-[#6e6e73] dark:text-[#a1a1a6] px-2 py-1">
             <Clock className="w-3.5 h-3.5" />~{topic.estimatedMinutes} phút
           </span>
         </div>
 
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#1d1d1f] dark:text-[#f5f5f7] tracking-tight">
             {topic.title}
           </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 font-mono mt-1">
+          <p className="text-sm text-[#6e6e73] dark:text-[#8e8e93] font-mono mt-1">
             {topic.englishTitle}
           </p>
         </div>
 
-        <p className="text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+        <p className="text-[#3a3a3c] dark:text-[#d1d1d6] text-sm sm:text-base leading-relaxed">
           <InlineFormattedText text={topic.summary} />
         </p>
 
         <div className="flex flex-wrap items-center gap-1.5 pt-1">
-          <span className="text-xs text-slate-500 dark:text-slate-400 mr-1 inline-flex items-center gap-1">
+          <span className="text-xs text-[#6e6e73] dark:text-[#8e8e93] mr-1 inline-flex items-center gap-1">
             <Layers className="w-3.5 h-3.5" />
             Mục trong ios.pdf:
           </span>
           {topic.roadmapNodes.map((node) => (
             <span
               key={node}
-              className="text-xs px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
+              className="text-xs px-2 py-0.5 rounded-md bg-[#f5f5f7] dark:bg-[#2a2a2e] text-[#424245] dark:text-[#d1d1d6] border border-[#e5e5ea] dark:border-[#3a3a3f]"
             >
               {node}
             </span>
@@ -200,8 +200,8 @@ export function TopicDetailView({
             onClick={() => setActiveTab(id)}
             className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
               activeTab === id
-                ? 'bg-sky-500 text-white shadow-sm'
-                : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-sky-500/50'
+                ? 'bg-[#F05138] text-white shadow-sm'
+                : 'bg-white dark:bg-[#1d1d1f] border border-[#e5e5ea] dark:border-[#2c2c30] text-[#424245] dark:text-[#d1d1d6] hover:border-[#F05138]/50'
             }`}
           >
             <Icon className="w-3.5 h-3.5" />
@@ -215,25 +215,25 @@ export function TopicDetailView({
         <section className="space-y-4">
           {topic.concepts && topic.concepts.length > 0 && (
             <div className="space-y-4">
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <BookOpen className="w-5 h-5 text-sky-500" />
+              <h2 className="text-lg font-bold text-[#1d1d1f] dark:text-[#f5f5f7] flex items-center gap-2">
+                <BookOpen className="w-5 h-5 text-[#F05138]" />
                 Bài giảng tường thuật từng bước
               </h2>
               <ConceptNarrativeSection concepts={topic.concepts} isDark={isDark} />
             </div>
           )}
 
-          <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5 space-y-3">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-sky-500" />
+          <div className="rounded-2xl border border-[#e5e5ea] dark:border-[#2c2c30] bg-white dark:bg-[#1d1d1f] p-5 space-y-3">
+            <h2 className="text-lg font-bold text-[#1d1d1f] dark:text-[#f5f5f7] flex items-center gap-2">
+              <BookOpen className="w-5 h-5 text-[#F05138]" />
               {topic.concepts && topic.concepts.length > 0
                 ? 'Tóm tắt nhanh để ghi nhớ'
                 : 'Ý chính cốt lõi cần nắm'}
             </h2>
-            <ul className="space-y-2.5 text-sm sm:text-base text-slate-700 dark:text-slate-300">
+            <ul className="space-y-2.5 text-sm sm:text-base text-[#3a3a3c] dark:text-[#d1d1d6]">
               {topic.keyPoints.map((point, idx) => (
                 <li key={idx} className="flex items-start gap-2.5">
-                  <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-sky-500/15 text-sky-500 text-xs font-bold shrink-0 mt-0.5">
+                  <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#F05138]/12 text-[#F05138] dark:text-[#FF694F] text-xs font-bold shrink-0 mt-0.5">
                     {idx + 1}
                   </span>
                   <span className="leading-relaxed">
@@ -251,18 +251,18 @@ export function TopicDetailView({
           {topic.diagramId && <ConceptDiagram diagramId={topic.diagramId} />}
 
           {topic.tradeoffs && (
-            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5 space-y-3">
-              <h3 className="font-semibold text-slate-900 dark:text-white text-sm sm:text-base">
+            <div className="rounded-2xl border border-[#e5e5ea] dark:border-[#2c2c30] bg-white dark:bg-[#1d1d1f] p-5 space-y-3">
+              <h3 className="font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] text-sm sm:text-base">
                 {topic.tradeoffs.caption}
               </h3>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs sm:text-sm">
                   <thead>
-                    <tr className="border-b border-slate-200 dark:border-slate-800">
+                    <tr className="border-b border-[#e5e5ea] dark:border-[#2c2c30]">
                       {topic.tradeoffs.headers.map((h) => (
                         <th
                           key={h}
-                          className="py-2.5 px-3 font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-950/60"
+                          className="py-2.5 px-3 font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] bg-[#f5f5f7] dark:bg-[#161618]"
                         >
                           {h}
                         </th>
@@ -273,13 +273,13 @@ export function TopicDetailView({
                     {topic.tradeoffs.rows.map((row, rIdx) => (
                       <tr
                         key={rIdx}
-                        className="border-b last:border-0 border-slate-100 dark:border-slate-800/70"
+                        className="border-b last:border-0 border-[#f0f0f3] dark:border-[#2c2c30]"
                       >
                         {row.map((cell, cIdx) => (
                           <td
                             key={cIdx}
-                            className={`py-2.5 px-3 text-slate-700 dark:text-slate-300 ${
-                              cIdx === 0 ? 'font-semibold text-slate-900 dark:text-white' : ''
+                            className={`py-2.5 px-3 text-[#3a3a3c] dark:text-[#d1d1d6] ${
+                              cIdx === 0 ? 'font-semibold text-[#1d1d1f] dark:text-white' : ''
                             }`}
                           >
                             {cell}
@@ -298,7 +298,7 @@ export function TopicDetailView({
       {/* 2. Production Code Examples */}
       {showSection('examples') && (
         <section className="space-y-4">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <h2 className="text-lg font-bold text-[#1d1d1f] dark:text-[#f5f5f7] flex items-center gap-2">
             <Code2 className="w-5 h-5 text-emerald-500" />
             Ví dụ thực tế (Code chuẩn vs Anti-pattern)
           </h2>
@@ -311,8 +311,8 @@ export function TopicDetailView({
       {/* 3. Real-world pitfalls & dev discussions */}
       {showSection('pitfalls') && (
         <section className="space-y-4">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Flame className="w-5 h-5 text-amber-500" />
+          <h2 className="text-lg font-bold text-[#1d1d1f] dark:text-[#f5f5f7] flex items-center gap-2">
+            <Flame className="w-5 h-5 text-[#F05138]" />
             Vấn đề thực tế & Tranh luận của lập trình viên
           </h2>
           <PitfallAccordion pitfalls={topic.pitfalls} />
@@ -322,8 +322,8 @@ export function TopicDetailView({
       {/* 4. Practice & Quiz */}
       {showSection('practice') && (
         <section className="space-y-5">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Wrench className="w-5 h-5 text-sky-500" />
+          <h2 className="text-lg font-bold text-[#1d1d1f] dark:text-[#f5f5f7] flex items-center gap-2">
+            <Wrench className="w-5 h-5 text-[#F05138]" />
             Thực hành & Kiểm tra nhanh
           </h2>
           <PracticePanel
@@ -348,8 +348,8 @@ export function TopicDetailView({
       {/* 5. Official & Community Sources + Personal Notes */}
       {showSection('sources') && (
         <section className="space-y-4">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <HelpCircle className="w-5 h-5 text-purple-400" />
+          <h2 className="text-lg font-bold text-[#1d1d1f] dark:text-[#f5f5f7] flex items-center gap-2">
+            <HelpCircle className="w-5 h-5 text-[#FA7343]" />
             Nguồn học chính thống & Tài liệu uy tín
           </h2>
           <SourcesList sources={topic.sources} />
@@ -358,18 +358,18 @@ export function TopicDetailView({
       )}
 
       {/* Next / Prev Navigation */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-[#e5e5ea] dark:border-[#2c2c30]">
         {prevTopic ? (
           <button
             type="button"
             onClick={() => onSelectTopic(prevTopic.id)}
-            className="flex-1 text-left p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-sky-500/50 transition-colors cursor-pointer"
+            className="flex-1 text-left p-4 rounded-2xl border border-[#e5e5ea] dark:border-[#2c2c30] bg-white dark:bg-[#1d1d1f] hover:border-[#F05138]/55 transition-colors cursor-pointer"
           >
-            <div className="text-xs text-slate-500 dark:text-slate-400 inline-flex items-center gap-1">
+            <div className="text-xs text-[#6e6e73] dark:text-[#a1a1a6] inline-flex items-center gap-1">
               <ArrowLeft className="w-3.5 h-3.5" />
               Bài trước
             </div>
-            <div className="font-semibold text-sm text-slate-900 dark:text-white mt-0.5">
+            <div className="font-semibold text-sm text-[#1d1d1f] dark:text-white mt-0.5">
               {prevTopic.title}
             </div>
           </button>
@@ -381,13 +381,13 @@ export function TopicDetailView({
           <button
             type="button"
             onClick={() => onSelectTopic(nextTopic.id)}
-            className="flex-1 text-right p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-sky-500/50 transition-colors cursor-pointer"
+            className="flex-1 text-right p-4 rounded-2xl border border-[#e5e5ea] dark:border-[#2c2c30] bg-white dark:bg-[#1d1d1f] hover:border-[#F05138]/55 transition-colors cursor-pointer"
           >
-            <div className="text-xs text-sky-500 inline-flex items-center gap-1">
+            <div className="text-xs text-[#F05138] dark:text-[#FF694F] inline-flex items-center gap-1">
               Bài tiếp theo
               <ArrowRight className="w-3.5 h-3.5" />
             </div>
-            <div className="font-semibold text-sm text-slate-900 dark:text-white mt-0.5">
+            <div className="font-semibold text-sm text-[#1d1d1f] dark:text-white mt-0.5">
               {nextTopic.title}
             </div>
           </button>

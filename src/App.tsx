@@ -149,10 +149,10 @@ export function App() {
         />
       ) : filteredTopics.length === 0 ? (
         <div className="max-w-xl mx-auto text-center py-20 space-y-3">
-          <p className="text-lg font-semibold text-slate-900 dark:text-white">
+          <p className="text-lg font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">
             Không tìm thấy bài học phù hợp
           </p>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
+          <p className="text-sm text-[#6e6e73] dark:text-[#a1a1a6]">
             Thử từ khóa khác (ví dụ: ARC, SwiftUI, Riverpod, URLSession, TestFlight) hoặc bỏ bộ lọc track.
           </p>
           <button
@@ -161,7 +161,7 @@ export function App() {
               setSearchQuery('');
               setTrackFilter('all');
             }}
-            className="px-4 py-2 rounded-xl text-sm font-medium bg-sky-500 text-white cursor-pointer"
+            className="px-4 py-2 rounded-xl text-sm font-medium bg-[#F05138] hover:bg-[#D9432B] text-white cursor-pointer"
           >
             Đặt lại bộ lọc
           </button>

@@ -43,13 +43,13 @@ export function CodeRenderer({
           : 'bash';
 
   return (
-    <div className="relative rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-950">
-      <div className="flex items-center justify-between px-3 py-2 bg-slate-900/90 border-b border-slate-800 text-xs text-slate-400">
+    <div className="relative rounded-xl border border-[#e5e5ea] dark:border-[#2c2c30] overflow-hidden bg-[#141416]">
+      <div className="flex items-center justify-between px-3 py-2 bg-[#1c1c1f] border-b border-[#2c2c30] text-xs text-[#a1a1a6]">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="uppercase font-mono tracking-wider text-sky-400 font-semibold">
+          <span className="uppercase font-mono tracking-wider text-[#FA7343] font-semibold">
             {language}
           </span>
-          {caption && <span className="truncate text-slate-400">— {caption}</span>}
+          {caption && <span className="truncate text-[#a1a1a6]">— {caption}</span>}
         </div>
         {showCopy && (
           <button

@@ -18,7 +18,7 @@ export function InlineFormattedText({ text }: InlineFormattedTextProps) {
           return (
             <code
               key={idx}
-              className="px-1.5 py-0.5 mx-0.5 rounded-md font-mono text-[0.86em] bg-slate-100 dark:bg-slate-800 text-sky-600 dark:text-sky-300 border border-slate-200/80 dark:border-slate-700/80"
+              className="px-1.5 py-0.5 mx-0.5 rounded-md font-mono text-[0.86em] bg-[#f5f5f7] dark:bg-[#2a2a2e] text-[#D9432B] dark:text-[#FF8A75] border border-[#e5e5ea] dark:border-[#3a3a3f]"
             >
               {part.slice(1, -1)}
             </code>
@@ -26,7 +26,7 @@ export function InlineFormattedText({ text }: InlineFormattedTextProps) {
         }
         if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
           return (
-            <strong key={idx} className="font-semibold text-slate-900 dark:text-white">
+            <strong key={idx} className="font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">
               {part.slice(2, -2)}
             </strong>
           );
